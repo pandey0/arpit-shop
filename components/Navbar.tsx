@@ -1,16 +1,28 @@
-import Link from 'next/link';
+import Link from "next/link";
+import { Terminal } from "lucide-react";
 
 export default function Navbar() {
   return (
-    <nav className="border-b border-neutral-200 py-4 mb-8 bg-white">
-      <div className="container mx-auto px-4 max-w-5xl flex justify-between items-center">
-        <Link href="/" className="font-bold text-lg tracking-tight hover:text-neutral-600 transition-colors">
-          arpit.shop
+    <nav className="sticky top-0 z-50 border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-md">
+      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+        <Link 
+          href="/" 
+          className="flex items-center gap-2 font-bold text-zinc-100 hover:text-green-400 transition-colors tracking-tight font-mono"
+        >
+          <Terminal size={18} className="text-green-500" />
+          <span>arpit.shop</span>
         </Link>
-        <div className="flex gap-6 text-sm font-medium text-neutral-500">
-          <Link href="/problems" className="hover:text-black transition-colors">Problems</Link>
-          <Link href="/about" className="hover:text-black transition-colors">About</Link>
-          <Link href="/contact" className="hover:text-black transition-colors">Contact</Link>
+
+        <div className="flex gap-6 text-sm font-medium text-zinc-400 font-mono">
+          <Link href="/problems" className="hover:text-green-400 transition-colors">
+            /problems
+          </Link>
+          <Link href="/about" className="hover:text-green-400 transition-colors">
+            /about
+          </Link>
+          <Link href="/contact" className="hover:text-green-400 transition-colors">
+            /contact
+          </Link>
         </div>
       </div>
     </nav>

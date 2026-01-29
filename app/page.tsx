@@ -1,177 +1,352 @@
+
+// "use client";
+
 // import Link from "next/link";
+// import { Activity, Server, Database, Cpu, Terminal, Clock, ShieldCheck, ArrowUpRight } from "lucide-react";
 // import { problems } from "@/content/problems";
-// import ProblemCard from "@/components/ProblemCard";
-// import { ArrowRight, MapPin, Briefcase } from "lucide-react";
+// import IntroStack from "@/components/IntroStack";
 
-// export default function Home() {
-//   // Select only the first 3 items
-//   const featuredProblems = problems.slice(0, 3);
-
+// export default function DashboardHome() {
 //   return (
-//     <div className="relative">
-//       {/* Subtle Background Pattern */}
-//       <div className="absolute inset-0 -z-10 h-full w-full bg-white bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_70%,transparent_100%)]"></div>
+//     <div className="min-h-screen text-green-500 font-mono">
+      
+//       {/* THE OVERLAY (Runs on load) */}
+//       <IntroStack />
 
-//       <div className="space-y-24 py-12">
-//         {/* Hero Section */}
-//         <section className="max-w-3xl space-y-8">
-          
-//           {/* Status & Employment */}
-//           <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
-//             {/* Open to Work Badge */}
-//             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-50 border border-green-100 text-green-700 text-xs font-medium w-fit">
-//               <span className="relative flex h-2 w-2">
-//                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-//                 <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-//               </span>
-//               Open for SDE Roles
-//             </div>
-
-//             <span className="hidden sm:block text-neutral-300">|</span>
-
-//             {/* Current Role */}
-//             <div className="flex items-center gap-2 text-sm font-medium text-neutral-600">
-//               <Briefcase size={14} className="text-neutral-400" />
-//               <span>
-//                 Analyst @ Deloitte <span className="text-neutral-400 font-normal">(Client: Caterpillar)</span>
-//               </span>
-//             </div>
-//           </div>
-
-//           <div className="space-y-4">
-//             <h1 className="text-5xl font-extrabold tracking-tight text-neutral-900 sm:text-6xl">
-//               Arpit Pandey
+//       <div className="space-y-8">
+        
+//         {/* --- Header: System Status --- */}
+//         <header className="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-green-900/50 pb-6 gap-6">
+//           <div>
+//             <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-3">
+//               <Terminal size={24} className="text-green-500"/> 
+//               ARPIT_MAIN_NODE <span className="text-green-500 animate-pulse text-[10px]">● ONLINE</span>
 //             </h1>
-//             <p className="text-xl text-neutral-500 leading-relaxed max-w-2xl">
-//               Software Development Engineer. I build systems that work—from production-grade analytics platforms to distributed event architectures.
+//             <p className="text-xs text-green-800 mt-2 uppercase tracking-widest">
+//               System Architecture & Production Engineering
 //             </p>
 //           </div>
           
-//           <div className="flex flex-wrap gap-4 pt-2">
-//             <Link 
-//               href="/problems" 
-//               className="bg-neutral-900 text-white px-6 py-3 text-sm font-medium rounded-sm hover:bg-black transition-all flex items-center gap-2"
-//             >
-//               Browse Problems <ArrowRight size={16} />
-//             </Link>
-//             <Link 
-//               href="/contact" 
-//               className="bg-white border border-neutral-200 px-6 py-3 text-sm font-medium rounded-sm hover:border-black hover:bg-neutral-50 transition-all text-neutral-700"
-//             >
-//               Contact Me
-//             </Link>
-//           </div>
-
-//           <div className="flex items-center gap-2 text-xs text-neutral-400 font-mono pt-4">
-//             <MapPin size={12} />
-//             BENGALURU, INDIA
-//           </div>
-//         </section>
-
-//         {/* Featured Problems Section */}
-//         <section>
-//           <div className="flex items-end justify-between mb-8 border-b border-neutral-200 pb-4">
-//             <div>
-//               <h2 className="text-xl font-bold tracking-tight">Featured Work</h2>
-//               <p className="text-sm text-neutral-500 mt-1">Selected engineering case studies.</p>
+//           <div className="grid grid-cols-3 gap-8 text-[10px] md:text-xs border-t md:border-t-0 border-green-900/50 pt-4 md:pt-0 w-full md:w-auto">
+//             <div className="flex flex-col">
+//               <span className="text-green-800 uppercase mb-1">Uptime</span>
+//               <span className="text-green-400">99.99%</span>
 //             </div>
-//             <Link 
-//               href="/problems" 
-//               className="text-sm font-medium text-neutral-600 hover:text-black flex items-center gap-1 transition-colors group"
-//             >
-//               View Archive ({problems.length}) 
-//               <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform"/>
-//             </Link>
+//             <div className="flex flex-col">
+//               <span className="text-green-800 uppercase mb-1">Region</span>
+//               <span className="text-green-400">ap-south-1</span>
+//             </div>
+//             <div className="flex flex-col">
+//               <span className="text-green-800 uppercase mb-1">Status</span>
+//               <span className="text-green-400 flex items-center gap-1">
+//                  ACTIVE <Activity size={10} />
+//               </span>
+//             </div>
 //           </div>
-          
-//           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-//             {featuredProblems.map((p) => (
-//               <ProblemCard key={p.id} problem={p} />
-//             ))}
+//         </header>
+
+//         {/* --- Main Grid Layout --- */}
+//         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+
+//           {/* LEFT COL: Sidebar Stats */}
+//           <div className="lg:col-span-1 space-y-6">
+            
+//             {/* Widget: Bio / Kernel Info */}
+//             <div className="border border-green-900 bg-green-950/10 p-5 rounded-sm relative overflow-hidden">
+//               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-green-500 to-transparent opacity-50"></div>
+//               <h3 className="text-xs text-green-700 uppercase mb-4 flex items-center gap-2">
+//                 <Cpu size={14} /> Kernel Info
+//               </h3>
+//               <p className="text-sm text-green-400/90 leading-relaxed mb-6">
+//                 Specializing in distributed backend systems, real-time architectures, and fault-tolerant APIs.
+//               </p>
+//               <div className="grid grid-cols-2 gap-2">
+//                  <Link href="/contact" className="bg-green-900/20 hover:bg-green-500 hover:text-black text-center py-2 text-[10px] border border-green-800 transition-all uppercase tracking-wider">
+//                    Ping_User
+//                  </Link>
+//                  <Link href="/about" className="bg-transparent hover:bg-green-900/20 text-center py-2 text-[10px] border border-green-800 transition-all uppercase tracking-wider text-green-600">
+//                    Sys_Logs
+//                  </Link>
+//               </div>
+//             </div>
+
+//             {/* Widget: Resources */}
+//             <div className="border border-green-900 bg-green-950/10 p-5 rounded-sm">
+//               <h3 className="text-xs text-green-700 uppercase mb-4 flex items-center gap-2">
+//                 <Database size={14} /> Memory Allocation
+//               </h3>
+//               <div className="space-y-4">
+//                 {[
+//                   { name: "Frontend / React", load: 85 },
+//                   { name: "Backend / Node", load: 92 },
+//                   { name: "Distributed Sys", load: 78 },
+//                 ].map(skill => (
+//                   <div key={skill.name}>
+//                     <div className="flex justify-between text-[10px] uppercase mb-1 text-green-600 font-bold">
+//                       <span>{skill.name}</span>
+//                       <span>{skill.load}%</span>
+//                     </div>
+//                     <div className="w-full bg-green-900/20 h-1">
+//                       <div className="bg-green-600 h-full shadow-[0_0_10px_rgba(22,163,74,0.5)]" style={{ width: `${skill.load}%` }}></div>
+//                     </div>
+//                   </div>
+//                 ))}
+//               </div>
+//             </div>
+
 //           </div>
-//         </section>
+
+//           {/* RIGHT COL: Projects (Microservices) */}
+//           <div className="lg:col-span-3">
+//             <div className="flex justify-between items-center mb-4 border-b border-green-900/30 pb-2">
+//                <h2 className="text-xs font-bold text-green-400 uppercase tracking-widest flex items-center gap-2">
+//                  <Server size={14} /> Active Services
+//                </h2>
+//                <span className="text-[10px] text-green-800 animate-pulse">LIVE MONITORING</span>
+//             </div>
+
+//             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+//               {problems.map((p) => (
+//                 <Link key={p.id} href={p.href} className="group block h-full">
+//                   <div className="h-full border border-green-900/60 bg-black hover:bg-green-900/10 hover:border-green-500 transition-all p-6 relative overflow-hidden flex flex-col">
+                    
+//                     {/* Corner Accent */}
+//                     <div className="absolute top-0 right-0 w-8 h-8 border-t border-r border-green-800 group-hover:border-green-400 transition-colors"></div>
+
+//                     <div className="flex justify-between items-start mb-4">
+//                        <div className="text-green-800 group-hover:text-green-400 transition-colors">
+//                           {p.category === "Realtime & AI Product" ? <Activity size={24}/> : <ShieldCheck size={24}/>}
+//                        </div>
+//                        <div className="flex items-center gap-2">
+//                           <span className="text-[9px] text-green-800 uppercase border border-green-900 px-1">v1.0.2</span>
+//                           <div className="w-2 h-2 bg-green-500 rounded-full shadow-[0_0_5px_rgba(34,197,94,0.8)]"></div>
+//                        </div>
+//                     </div>
+
+//                     <h3 className="text-lg font-bold text-green-100 mb-2 group-hover:text-green-400 font-mono tracking-tight">
+//                       {p.title}
+//                     </h3>
+                    
+//                     <p className="text-xs text-green-600/80 leading-relaxed mb-6 flex-grow font-sans">
+//                       {p.description}
+//                     </p>
+
+//                     <div className="flex items-end justify-between mt-auto pt-4 border-t border-green-900/30">
+//                       <div className="flex flex-wrap gap-2">
+//                         {p.tags.slice(0, 2).map(tag => (
+//                           <span key={tag} className="text-[9px] text-green-700 font-mono">
+//                             #{tag}
+//                           </span>
+//                         ))}
+//                       </div>
+//                       <ArrowUpRight size={14} className="text-green-800 group-hover:text-green-400 group-hover:-translate-y-1 group-hover:translate-x-1 transition-all"/>
+//                     </div>
+
+//                   </div>
+//                 </Link>
+//               ))}
+              
+//               {/* "Deployment" Placeholder */}
+//               <div className="border border-green-900/30 border-dashed bg-transparent p-6 flex flex-col items-center justify-center text-green-800 gap-3 hover:border-green-600 hover:text-green-500 transition-all cursor-pointer min-h-[200px]">
+//                 <Clock size={32} />
+//                 <span className="text-xs uppercase tracking-widest text-center">
+//                   Incoming Deployment...<br/>
+//                   <span className="text-[10px] opacity-50">ETA: Q3 2026</span>
+//                 </span>
+//               </div>
+
+//             </div>
+//           </div>
+
+//         </div>
 //       </div>
 //     </div>
 //   );
 // }
 
-import Link from "next/link";
-import { problems } from "@/content/problems";
-import ProblemCard from "@/components/ProblemCard";
-import IntroStack from "@/components/IntroStack"; // <--- Import the overlay
-import { ArrowRight, MapPin, Briefcase } from "lucide-react";
+"use client";
 
-export default function Home() {
-  const featuredProblems = problems.slice(0, 3);
+import Link from "next/link";
+import { Activity, Server, Database, Cpu, Terminal, Clock, ShieldCheck, ArrowUpRight, FolderOpen, FileText, User } from "lucide-react";
+import { problems } from "@/content/problems";
+import IntroStack from "@/components/IntroStack";
+
+export default function DashboardHome() {
+  // Show only first 4 items on dashboard, rest in archive
+  const featuredProblems = problems.slice(0, 4);
 
   return (
-    <div className="relative min-h-screen">
+    <div className="min-h-screen text-green-500 font-mono">
       
-      {/* The 3D Overlay Stack */}
+      {/* THE OVERLAY (Runs only once per session) */}
       <IntroStack />
 
-      {/* --- Main Website Content (Visible underneath/after) --- */}
-      <div className="relative z-0 space-y-24 py-12">
+      <div className="space-y-8">
         
-        {/* Hero Section */}
-        <section className="max-w-3xl space-y-8 animate-in fade-in duration-1000 slide-in-from-bottom-4">
-          
-          <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-50 border border-green-100 text-green-700 text-xs font-medium w-fit">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-              </span>
-              Open for SDE Roles
-            </div>
-            <span className="hidden sm:block text-neutral-300">|</span>
-            <div className="flex items-center gap-2 text-sm font-medium text-neutral-600">
-              <Briefcase size={14} className="text-neutral-400" />
-              <span>Analyst @ Deloitte <span className="text-neutral-400 font-normal">(Client: Caterpillar)</span></span>
-            </div>
-          </div>
-
-          <div className="space-y-4">
-            <h1 className="text-5xl font-extrabold tracking-tight text-neutral-900 sm:text-6xl">
-              Arpit Pandey
+        {/* --- Header: System Status --- */}
+        <header className="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-green-900/50 pb-6 gap-6">
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-3">
+              <Terminal size={24} className="text-green-500"/> 
+              ARPIT_MAIN_NODE <span className="text-green-500 animate-pulse text-[10px]">● ONLINE</span>
             </h1>
-            <p className="text-xl text-neutral-500 leading-relaxed max-w-2xl">
-              Software Development Engineer. I build systems that work—from production-grade analytics platforms to distributed event architectures.
+            <p className="text-xs text-green-800 mt-2 uppercase tracking-widest">
+              System Architecture & Production Engineering
             </p>
           </div>
           
-          <div className="flex flex-wrap gap-4 pt-2">
-            <Link href="/problems" className="bg-neutral-900 text-white px-6 py-3 text-sm font-medium rounded-sm hover:bg-black transition-all flex items-center gap-2">
-              Browse Problems <ArrowRight size={16} />
-            </Link>
-            <Link href="/contact" className="bg-white border border-neutral-200 px-6 py-3 text-sm font-medium rounded-sm hover:border-black hover:bg-neutral-50 transition-all text-neutral-700">
-              Contact Me
-            </Link>
-          </div>
-
-          <div className="flex items-center gap-2 text-xs text-neutral-400 font-mono pt-4">
-            <MapPin size={12} /> BENGALURU, INDIA
-          </div>
-        </section>
-
-        {/* Featured Problems Section */}
-        <section>
-          <div className="flex items-end justify-between mb-8 border-b border-neutral-200 pb-4">
-            <div>
-              <h2 className="text-xl font-bold tracking-tight">Featured Work</h2>
-              <p className="text-sm text-neutral-500 mt-1">Selected engineering case studies.</p>
+          <div className="grid grid-cols-3 gap-8 text-[10px] md:text-xs border-t md:border-t-0 border-green-900/50 pt-4 md:pt-0 w-full md:w-auto">
+            <div className="flex flex-col">
+              <span className="text-green-800 uppercase mb-1">Uptime</span>
+              <span className="text-green-400">99.99%</span>
             </div>
-            <Link href="/problems" className="text-sm font-medium text-neutral-600 hover:text-black flex items-center gap-1 transition-colors group">
-              View Archive ({problems.length}) <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform"/>
-            </Link>
+            <div className="flex flex-col">
+              <span className="text-green-800 uppercase mb-1">Region</span>
+              <span className="text-green-400">ap-south-1</span>
+            </div>
+            <div className="flex flex-col">
+              <span className="text-green-800 uppercase mb-1">Status</span>
+              <span className="text-green-400 flex items-center gap-1">
+                 ACTIVE <Activity size={10} />
+              </span>
+            </div>
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featuredProblems.map((p) => (
-              <ProblemCard key={p.id} problem={p} />
-            ))}
+        </header>
+
+        {/* --- Main Grid Layout --- */}
+        <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+
+          {/* LEFT COL: Sidebar Stats & Navigation */}
+          <div className="lg:col-span-1 space-y-6">
+            
+            {/* Widget: Bio / Kernel Info (NAVIGATION HUB) */}
+            <div className="border border-green-900 bg-green-950/10 p-5 rounded-sm relative overflow-hidden">
+              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-green-500 to-transparent opacity-50"></div>
+              
+              <h3 className="text-xs text-green-700 uppercase mb-4 flex items-center gap-2">
+                <Cpu size={14} /> Kernel Info
+              </h3>
+              
+              <p className="text-sm text-green-400/90 leading-relaxed mb-6">
+                Specializing in distributed backend systems, real-time architectures, and fault-tolerant APIs.
+              </p>
+              
+              {/* --- NAVIGATION MENU --- */}
+              <div className="space-y-2">
+                 <Link href="/problems" className="block bg-green-900/20 hover:bg-green-500 hover:text-black text-center py-2 text-[10px] border border-green-800 transition-all uppercase tracking-wider flex items-center justify-center gap-2 group">
+                   <FolderOpen size={12} />
+                   <span>Access_Archive</span>
+                   <span className="text-green-600 group-hover:text-black">({problems.length})</span>
+                 </Link>
+
+                 <div className="grid grid-cols-2 gap-2">
+                    <Link href="/about" className="bg-transparent hover:bg-green-900/20 text-center py-2 text-[10px] border border-green-800 transition-all uppercase tracking-wider text-green-600 flex items-center justify-center gap-1">
+                      <FileText size={12} /> Logs
+                    </Link>
+                    <Link href="/contact" className="bg-transparent hover:bg-green-900/20 text-center py-2 text-[10px] border border-green-800 transition-all uppercase tracking-wider text-green-600 flex items-center justify-center gap-1">
+                      <User size={12} /> Ping
+                    </Link>
+                 </div>
+              </div>
+            </div>
+
+            {/* Widget: Resources */}
+            <div className="border border-green-900 bg-green-950/10 p-5 rounded-sm">
+              <h3 className="text-xs text-green-700 uppercase mb-4 flex items-center gap-2">
+                <Database size={14} /> Memory Allocation
+              </h3>
+              <div className="space-y-4">
+                {[
+                  { name: "Frontend / React", load: 85 },
+                  { name: "Backend / Node", load: 92 },
+                  { name: "Distributed Sys", load: 78 },
+                ].map(skill => (
+                  <div key={skill.name}>
+                    <div className="flex justify-between text-[10px] uppercase mb-1 text-green-600 font-bold">
+                      <span>{skill.name}</span>
+                      <span>{skill.load}%</span>
+                    </div>
+                    <div className="w-full bg-green-900/20 h-1">
+                      <div className="bg-green-600 h-full shadow-[0_0_10px_rgba(22,163,74,0.5)]" style={{ width: `${skill.load}%` }}></div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
           </div>
-        </section>
+
+          {/* RIGHT COL: Projects (Microservices) */}
+          <div className="lg:col-span-3">
+            
+            {/* Header with Archive Link */}
+            <div className="flex justify-between items-center mb-4 border-b border-green-900/30 pb-2">
+               <h2 className="text-xs font-bold text-green-400 uppercase tracking-widest flex items-center gap-2">
+                 <Server size={14} /> Active Services
+               </h2>
+               
+               <Link 
+                 href="/problems" 
+                 className="text-[10px] text-green-700 hover:text-green-400 uppercase tracking-widest flex items-center gap-1 transition-colors"
+               >
+                 [VIEW_FULL_ARCHIVE] <ArrowUpRight size={10} />
+               </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {featuredProblems.map((p) => (
+                <Link key={p.id} href={p.href} className="group block h-full">
+                  <div className="h-full border border-green-900/60 bg-black hover:bg-green-900/10 hover:border-green-500 transition-all p-6 relative overflow-hidden flex flex-col">
+                    
+                    {/* Corner Accent */}
+                    <div className="absolute top-0 right-0 w-8 h-8 border-t border-r border-green-800 group-hover:border-green-400 transition-colors"></div>
+
+                    <div className="flex justify-between items-start mb-4">
+                       <div className="text-green-800 group-hover:text-green-400 transition-colors">
+                          {p.category === "Realtime & AI Product" ? <Activity size={24}/> : <ShieldCheck size={24}/>}
+                       </div>
+                       <div className="flex items-center gap-2">
+                          <span className="text-[9px] text-green-800 uppercase border border-green-900 px-1">v1.0.2</span>
+                          <div className="w-2 h-2 bg-green-500 rounded-full shadow-[0_0_5px_rgba(34,197,94,0.8)]"></div>
+                       </div>
+                    </div>
+
+                    <h3 className="text-lg font-bold text-green-100 mb-2 group-hover:text-green-400 font-mono tracking-tight">
+                      {p.title}
+                    </h3>
+                    
+                    <p className="text-xs text-green-600/80 leading-relaxed mb-6 flex-grow font-sans">
+                      {p.description}
+                    </p>
+
+                    <div className="flex items-end justify-between mt-auto pt-4 border-t border-green-900/30">
+                      <div className="flex flex-wrap gap-2">
+                        {p.tags.slice(0, 2).map(tag => (
+                          <span key={tag} className="text-[9px] text-green-700 font-mono">
+                            #{tag}
+                          </span>
+                        ))}
+                      </div>
+                      <ArrowUpRight size={14} className="text-green-800 group-hover:text-green-400 group-hover:-translate-y-1 group-hover:translate-x-1 transition-all"/>
+                    </div>
+
+                  </div>
+                </Link>
+              ))}
+              
+              {/* "Archive" Placeholder Card (Acts as a button to see more) */}
+              <Link href="/problems" className="border border-green-900/30 border-dashed bg-transparent p-6 flex flex-col items-center justify-center text-green-800 gap-3 hover:border-green-600 hover:text-green-500 hover:bg-green-900/5 transition-all cursor-pointer min-h-[200px] group">
+                <FolderOpen size={32} className="group-hover:scale-110 transition-transform" />
+                <span className="text-xs uppercase tracking-widest text-center">
+                  Access Full Database<br/>
+                  <span className="text-[10px] opacity-50">View all {problems.length} projects</span>
+                </span>
+              </Link>
+
+            </div>
+          </div>
+
+        </div>
       </div>
     </div>
   );

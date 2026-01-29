@@ -1,13 +1,17 @@
 import Link from "next/link";
-import { ArrowUpRight, ShieldCheck, Database, Lock, Users, FileText, ArrowRightLeft } from "lucide-react";
+import { ArrowUpRight, ShieldCheck, Database, Lock, Users, FileText, ArrowRightLeft, Terminal } from "lucide-react";
 
 {/* --- Header Section: Project Metadata --- */}
-<div className="border-b border-neutral-200 pb-8 mb-12">
+<div className="border-b border-green-900/50 pb-8 mb-12">
   <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
     <div>
-      <h1 className="text-3xl font-bold tracking-tight mb-2">Transactional Banking System</h1>
-      <p className="text-neutral-500 font-mono text-sm uppercase tracking-wide">
-        Full-Stack System • Transactional Integrity
+      <div className="flex items-center gap-2 text-green-800 text-xs font-mono uppercase tracking-widest mb-2">
+        <Terminal size={12} />
+        <span>SECURE_TRANSACTION_PROTOCOL</span>
+      </div>
+      <h1 className="text-3xl font-bold tracking-tight mb-2 text-green-400 text-shadow-sm">Transactional Banking System</h1>
+      <p className="text-green-600 font-mono text-sm uppercase tracking-wide">
+        Full-Stack System • Transactional Integrity • ACID
       </p>
     </div>
     
@@ -15,82 +19,86 @@ import { ArrowUpRight, ShieldCheck, Database, Lock, Users, FileText, ArrowRightL
       <Link
         href="https://github.com/pandey0/dhanproduction"
         target="_blank"
-        className="px-4 py-2 text-xs font-medium bg-black text-white hover:bg-neutral-800 transition-all flex items-center gap-2"
+        className="px-4 py-2 text-xs font-medium bg-green-900/20 text-green-400 border border-green-700 hover:bg-green-500 hover:text-black transition-all flex items-center gap-2 font-mono uppercase tracking-wider"
       >
-        <Database size={14} /> GitHub Repository
+        <Database size={14} /> GitHub_Repo
       </Link>
     </div>
   </div>
 </div>
 
 {/* --- Section 1: The Problem Space --- */}
-<section className="mb-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+<section className="mb-16 grid grid-cols-1 md:grid-cols-3 gap-8 text-green-500">
   <div className="md:col-span-1">
-    <h2 className="text-sm font-bold uppercase tracking-wider text-neutral-400 mb-2">The Imperative</h2>
+    <h2 className="text-xs font-bold uppercase tracking-wider text-green-700 mb-2 border-l-2 border-green-800 pl-3">
+      Mission Directive
+    </h2>
   </div>
-  <div className="md:col-span-2 prose prose-neutral prose-sm max-w-none">
-    <p className="text-lg leading-relaxed text-neutral-800">
-      **Financial systems have zero tolerance for error.** Inconsistent states, race conditions, or partial writes can lead to corrupted ledgers and financial loss.
+  <div className="md:col-span-2 prose prose-invert max-w-none">
+    <p className="text-lg leading-relaxed text-zinc-300">
+      <strong className="text-green-400">Financial systems have zero tolerance for error.</strong> Inconsistent states, race conditions, or partial writes can lead to corrupted ledgers and catastrophic financial loss.
     </p>
-    <p className="text-neutral-600">
-      The goal was to engineer a system where **correctness is enforced by design**, ensuring that every fund transfer is atomic, traceable, and secure.
+    <p className="text-zinc-500 font-mono text-sm">
+      > OBJECTIVE: Engineer a system where correctness is enforced by design, ensuring every fund transfer is atomic, traceable, and secure.
     </p>
   </div>
 </section>
 
 {/* --- Section 2: Domain Architecture (Split View) --- */}
 <section className="mb-16">
-  <div className="mb-6 flex items-center justify-between">
-    <h2 className="text-xl font-bold">System Domains</h2>
-    <span className="font-mono text-xs text-neutral-400 uppercase">Role-Based Access Control</span>
+  <div className="mb-6 flex items-center justify-between border-b border-green-900/30 pb-2">
+    <h2 className="text-lg font-bold text-green-400 flex items-center gap-2">
+      <Lock size={16} /> Security Zones
+    </h2>
+    <span className="font-mono text-[10px] text-green-800 uppercase animate-pulse">RBAC_ACTIVE</span>
   </div>
 
   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
     
     {/* User Domain */}
-    <div className="border border-neutral-200 p-8 bg-white relative overflow-hidden group">
-      <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-        <Users size={80} />
+    <div className="border border-green-900/50 bg-black p-8 relative overflow-hidden group hover:border-green-500/50 transition-colors">
+      <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+        <Users size={80} className="text-green-500" />
       </div>
-      <div className="mb-4 text-black"><ArrowRightLeft size={24} /></div>
-      <h3 className="font-bold text-sm uppercase tracking-wide mb-3">User Banking Domain</h3>
-      <p className="text-xs font-mono text-neutral-500 mb-4">Client Operations</p>
-      <ul className="space-y-3 text-sm text-neutral-600">
+      <div className="mb-4 text-green-500"><ArrowRightLeft size={24} /></div>
+      <h3 className="font-bold text-sm uppercase tracking-wide mb-3 text-green-300">User Banking Domain</h3>
+      <p className="text-[10px] font-mono text-green-700 mb-4 uppercase">>> Client Operations Node</p>
+      <ul className="space-y-3 text-sm text-zinc-400 font-mono">
         <li className="flex items-start gap-2">
-            <span className="text-green-600 font-bold">✓</span>
-            <span>Atomic Fund Transfers (ACID)</span>
+            <span className="text-green-500 font-bold">[OK]</span>
+            <span>Atomic Fund Transfers</span>
         </li>
         <li className="flex items-start gap-2">
-            <span className="text-green-600 font-bold">✓</span>
+            <span className="text-green-500 font-bold">[OK]</span>
             <span>Real-time Balance Inquiries</span>
         </li>
         <li className="flex items-start gap-2">
-            <span className="text-green-600 font-bold">✓</span>
-            <span>Transaction History Logs</span>
+            <span className="text-green-500 font-bold">[OK]</span>
+            <span>Transaction Logs</span>
         </li>
       </ul>
     </div>
 
     {/* Admin Domain */}
-    <div className="border border-neutral-200 p-8 bg-neutral-50/80 relative overflow-hidden">
+    <div className="border border-green-900/30 bg-green-950/10 p-8 relative overflow-hidden">
       <div className="absolute top-0 right-0 p-4 opacity-5">
-        <ShieldCheck size={80} />
+        <ShieldCheck size={80} className="text-green-200" />
       </div>
-      <div className="mb-4 text-neutral-400"><Lock size={24} /></div>
-      <h3 className="font-bold text-sm uppercase tracking-wide mb-3">Administrative Domain</h3>
-      <p className="text-xs font-mono text-neutral-500 mb-4">Oversight & Compliance</p>
-      <ul className="space-y-3 text-sm text-neutral-600">
+      <div className="mb-4 text-green-800"><Lock size={24} /></div>
+      <h3 className="font-bold text-sm uppercase tracking-wide mb-3 text-green-600">Administrative Domain</h3>
+      <p className="text-[10px] font-mono text-green-800 mb-4 uppercase">>> Oversight & Compliance Node</p>
+      <ul className="space-y-3 text-sm text-zinc-500 font-mono">
         <li className="flex items-start gap-2">
-            <span className="text-neutral-400 font-bold">→</span>
-            <span>Global Transaction Monitoring</span>
+            <span className="text-green-800 font-bold">>></span>
+            <span>Global Monitoring</span>
         </li>
         <li className="flex items-start gap-2">
-            <span className="text-neutral-400 font-bold">→</span>
-            <span>User Account Oversight</span>
+            <span className="text-green-800 font-bold">>></span>
+            <span>Account Oversight</span>
         </li>
         <li className="flex items-start gap-2">
-            <span className="text-neutral-400 font-bold">→</span>
-            <span>System-wide Audit Trails</span>
+            <span className="text-green-800 font-bold">>></span>
+            <span>System Audit Trails</span>
         </li>
       </ul>
     </div>
@@ -100,42 +108,44 @@ import { ArrowUpRight, ShieldCheck, Database, Lock, Users, FileText, ArrowRightL
 
 {/* --- Section 3: Engineering Highlights (Grid) --- */}
 <section className="mb-16">
-  <h2 className="text-xl font-bold mb-8">Core Engineering Principles</h2>
+  <h2 className="text-lg font-bold text-green-400 mb-8 border-l-4 border-green-600 pl-3">
+    System Kernels
+  </h2>
   
   <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
     
     <div>
-      <h3 className="font-bold text-sm text-black mb-2 flex items-center gap-2">
-        <Database size={16} /> Transactional Integrity
+      <h3 className="font-bold text-sm text-green-300 mb-2 flex items-center gap-2 uppercase tracking-wide">
+        <Database size={14} /> Transactional Integrity
       </h3>
-      <p className="text-sm text-neutral-600 leading-relaxed">
-        Implemented <strong>atomic operations</strong> for all balance updates. A failure at any stage of a transfer rolls back the entire sequence, preventing partial writes and "vanishing money" scenarios.
+      <p className="text-sm text-zinc-400 leading-relaxed font-mono">
+        Implemented <strong className="text-green-500">atomic operations</strong> for all balance updates. A failure at any stage of a transfer rolls back the entire sequence, preventing partial writes and "vanishing money" scenarios.
       </p>
     </div>
 
     <div>
-      <h3 className="font-bold text-sm text-black mb-2 flex items-center gap-2">
-        <ShieldCheck size={16} /> Secure Authentication
+      <h3 className="font-bold text-sm text-green-300 mb-2 flex items-center gap-2 uppercase tracking-wide">
+        <ShieldCheck size={14} /> Secure Authentication
       </h3>
-      <p className="text-sm text-neutral-600 leading-relaxed">
+      <p className="text-sm text-zinc-400 leading-relaxed font-mono">
         Token-based authentication with strict route protection. Sessions are scoped, ensuring that a standard user token can never trigger an administrative endpoint.
       </p>
     </div>
 
     <div>
-      <h3 className="font-bold text-sm text-black mb-2 flex items-center gap-2">
-        <FileText size={16} /> Auditability
+      <h3 className="font-bold text-sm text-green-300 mb-2 flex items-center gap-2 uppercase tracking-wide">
+        <FileText size={14} /> Immutable Audit Logs
       </h3>
-      <p className="text-sm text-neutral-600 leading-relaxed">
-        Every operation is immutable. The system favors an <strong>append-only log</strong> strategy for transactions, ensuring that history cannot be rewritten, only appended to.
+      <p className="text-sm text-zinc-400 leading-relaxed font-mono">
+        Every operation is immutable. The system favors an <strong className="text-green-500">append-only log</strong> strategy for transactions, ensuring that history cannot be rewritten, only appended to.
       </p>
     </div>
 
     <div>
-      <h3 className="font-bold text-sm text-black mb-2 flex items-center gap-2">
-        <Lock size={16} /> Consistency Guarantees
+      <h3 className="font-bold text-sm text-green-300 mb-2 flex items-center gap-2 uppercase tracking-wide">
+        <Lock size={14} /> Consistency Guarantees
       </h3>
-      <p className="text-sm text-neutral-600 leading-relaxed">
+      <p className="text-sm text-zinc-400 leading-relaxed font-mono">
         Data models are designed to enforce invariants (e.g., balances cannot be negative). Database constraints act as the final line of defense against invalid state transitions.
       </p>
     </div>
@@ -144,20 +154,11 @@ import { ArrowUpRight, ShieldCheck, Database, Lock, Users, FileText, ArrowRightL
 </section>
 
 {/* --- Section 4: Footer Quote --- */}
-<section className="bg-neutral-50 border border-neutral-100 p-8">
-  <div className="flex flex-col md:flex-row gap-8 items-center">
-    <div className="md:w-3/4">
-      <blockquote className="text-lg font-medium text-neutral-800 leading-relaxed">
-        "A transaction-centric system designed with integrity, access control, and auditability as first-class concerns."
-      </blockquote>
-      <div className="mt-4 text-xs font-mono text-neutral-400 uppercase tracking-widest">
-        Dhan • Backend Systems Design
-      </div>
-    </div>
-    <div className="md:w-1/4 flex justify-center">
-        <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center border border-neutral-200">
-            <Database className="text-neutral-300" size={24} />
-        </div>
-    </div>
+<section className="border-t border-b border-green-900/30 bg-green-950/5 p-8 text-center">
+  <blockquote className="max-w-3xl mx-auto text-lg font-medium text-green-400/80 leading-relaxed italic font-mono">
+    "A transaction-centric system designed with integrity, access control, and auditability as first-class concerns."
+  </blockquote>
+  <div className="mt-4 text-[10px] font-mono text-green-800 uppercase tracking-widest">
+    System_Log_End • Dhan Backend Design
   </div>
 </section>

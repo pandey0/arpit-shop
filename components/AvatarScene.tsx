@@ -15,68 +15,55 @@ function VoxelDude({ activeCardId }: { activeCardId: string }) {
     if (!groupRef.current || !leftArmRef.current || !rightArmRef.current || !headRef.current) return;
     const t = state.clock.getElapsedTime();
 
-    // --- BASE BREATHING ANIMATION ---
-    // Smooth floating handled by <Float>, but we add subtle body sway
+    // Base Breathing
     groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, Math.sin(t * 0.5) * 0.1, 0.1);
 
-    // --- STATE BASED ANIMATIONS ---
+    // State Animations
     switch (activeCardId) {
       case "intro": // WAVING
-        // Right arm waves quickly
         rightArmRef.current.rotation.z = Math.PI - 0.5 + Math.sin(t * 8) * 0.5;
         rightArmRef.current.position.y = 0.2;
-        // Head looks slightly left/right
         headRef.current.rotation.y = Math.sin(t * 2) * 0.2;
-        // Left arm idle
         leftArmRef.current.rotation.x = Math.sin(t) * 0.1;
         break;
 
-      case "skills": // TYPING / WORKING
-        // Both arms stick out forward and wiggle
+      case "skills": // TYPING (Hacker Mode)
         leftArmRef.current.rotation.x = -1.5 + Math.sin(t * 15) * 0.1;
         rightArmRef.current.rotation.x = -1.5 + Math.cos(t * 15) * 0.1;
-        rightArmRef.current.rotation.z = 0; // Reset wave
-        // Head looks down at "keyboard"
+        rightArmRef.current.rotation.z = 0; 
         headRef.current.rotation.x = 0.3;
         break;
 
-      case "status": // CONFIDENT / COOL
-        // Arms crossed or steady
+      case "status": // COOL / CONFIDENT
         leftArmRef.current.rotation.x = 0;
         rightArmRef.current.rotation.z = 0;
-        // Head nods slowly
         headRef.current.rotation.x = Math.sin(t * 2) * 0.1;
-        headRef.current.rotation.y = 0;
         break;
 
-      case "cta": // CELEBRATING / JUMPING
-        // Both arms up
+      case "cta": // CELEBRATING
         leftArmRef.current.rotation.z = 2.5 + Math.sin(t * 5) * 0.2;
         rightArmRef.current.rotation.z = -2.5 - Math.sin(t * 5) * 0.2;
-        // Head spins excitedly
         headRef.current.rotation.y = Math.sin(t * 5) * 0.5;
-        // Whole body bounces (handled by lerping Y position if we wanted, but Float does enough)
         break;
         
       default:
-        // Reset limbs
         rightArmRef.current.rotation.z = 0;
         leftArmRef.current.rotation.z = 0;
         headRef.current.rotation.x = 0;
     }
   });
 
-  // Skin/Shirt Colors
-  const skinColor = "#fca5a5"; // Light pinkish
-  const shirtColor = "#171717"; // Black shirt (SDE style)
-  const pantsColor = "#2563eb"; // Blue Jeans
+  // Colors adapted for Dark Mode contrast
+  const skinColor = "#fca5a5"; 
+  const shirtColor = "#10b981"; // Neon Green Shirt (Matrix Style)
+  const pantsColor = "#1f2937"; // Dark Grey Pants
 
   return (
     <group ref={groupRef}>
       {/* HEAD */}
       <Box ref={headRef} args={[0.5, 0.5, 0.5]} position={[0, 0.75, 0]}>
         <meshStandardMaterial color={skinColor} />
-        {/* Sunglasses (Black Bar) */}
+        {/* Sunglasses */}
         <Box args={[0.52, 0.12, 0.1]} position={[0, 0.05, 0.22]}>
           <meshStandardMaterial color="black" roughness={0.2} />
         </Box>
@@ -87,23 +74,19 @@ function VoxelDude({ activeCardId }: { activeCardId: string }) {
         <meshStandardMaterial color={shirtColor} />
       </Box>
 
-      {/* ARMS (Pivots are tricky, so we approximate positions) */}
-      {/* Left Arm */}
+      {/* ARMS */}
       <group position={[-0.45, 0.35, 0]}>
         <Box ref={leftArmRef} args={[0.2, 0.6, 0.2]} position={[0, -0.2, 0]}>
             <meshStandardMaterial color={skinColor} />
-            {/* Sleeve */}
             <Box args={[0.22, 0.2, 0.22]} position={[0, 0.2, 0]}>
                 <meshStandardMaterial color={shirtColor} />
             </Box>
         </Box>
       </group>
 
-      {/* Right Arm */}
       <group position={[0.45, 0.35, 0]}>
         <Box ref={rightArmRef} args={[0.2, 0.6, 0.2]} position={[0, -0.2, 0]}>
             <meshStandardMaterial color={skinColor} />
-             {/* Sleeve */}
              <Box args={[0.22, 0.2, 0.22]} position={[0, 0.2, 0]}>
                 <meshStandardMaterial color={shirtColor} />
             </Box>
@@ -125,16 +108,16 @@ export default function AvatarScene({ activeCardId }: { activeCardId: string }) 
   return (
     <div className="w-full h-full min-h-[300px]">
       <Canvas camera={{ position: [2, 1, 3], fov: 40 }}>
-        <ambientLight intensity={0.7} />
-        <spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} intensity={1} />
+        {/* Stronger Lights for Dark Mode Visibility */}
+        <ambientLight intensity={0.8} />
+        <spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} intensity={1.5} color="#4ade80" /> 
+        <pointLight position={[-10, -10, -10]} intensity={0.5} color="#blue" />
         
-        {/* The Character Floating */}
         <Float speed={2} rotationIntensity={0.2} floatIntensity={0.5}>
             <VoxelDude activeCardId={activeCardId} />
         </Float>
 
         <Environment preset="city" />
-        <ContactShadows position={[0, -1.5, 0]} opacity={0.4} scale={10} blur={2.5} far={4} />
       </Canvas>
     </div>
   );
