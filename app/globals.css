@@ -24,3 +24,29 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.prose {
+  max-width: 100%;
+}
+
+.prose h1 {
+  color: white;
+}
+
+.prose h2 {
+  margin-top: 2rem;
+  color: white;
+}
+
+.prose p {
+  color: #d4d4d8;
+}
+@layer base {
+  body {
+    @apply bg-white text-black antialiased;
+  }
+  /* Optional: Typography tweaks for that 'blueprint' feel */
+  h1, h2, h3 {
+    @apply tracking-tight;
+  }
+}

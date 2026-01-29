@@ -1,0 +1,154 @@
+import Link from "next/link";
+import { ArrowUpRight, Box, MousePointer2, Layers, Smartphone, Zap, Move3d, Globe } from "lucide-react";
+
+{/* --- Header Section: Project Metadata --- */}
+<div className="border-b border-neutral-200 pb-8 mb-12">
+  <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6">
+    <div>
+      <h1 className="text-3xl font-bold tracking-tight mb-2">3D Commerce UX</h1>
+      <p className="text-neutral-500 font-mono text-sm uppercase tracking-wide">
+        Frontend Systems • Interaction Engineering
+      </p>
+    </div>
+    
+    <div className="flex gap-3">
+      <Link
+        href="https://shopmerge.vercel.app/"
+        target="_blank"
+        className="px-4 py-2 text-xs font-medium bg-black text-white hover:bg-neutral-800 transition-all flex items-center gap-2"
+      >
+        <Globe size={14} /> Live Demo
+      </Link>
+      <Link
+        href="https://github.com/pandey0/shopmerge"
+        target="_blank"
+        className="px-4 py-2 text-xs font-medium border border-neutral-200 hover:border-black hover:bg-neutral-50 transition-all flex items-center gap-2"
+      >
+        <Box size={14} /> GitHub Repository
+      </Link>
+    </div>
+  </div>
+</div>
+{/* --- Section 1: The Problem Space --- */}
+<section className="mb-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+  <div className="md:col-span-1">
+    <h2 className="text-sm font-bold uppercase tracking-wider text-neutral-400 mb-2">The Friction</h2>
+  </div>
+  <div className="md:col-span-2 prose prose-neutral prose-sm max-w-none">
+    <p className="text-lg leading-relaxed text-neutral-800">
+      **Static images create hesitation.** They fail to communicate form, fit, and texture effectively. While 3D on the web is growing, most implementations are visual gimmicks—heavy, disorienting, and lacking utility.
+    </p>
+    <p className="text-neutral-600">
+      The goal of <em>shopmerge</em> was to prove that 3D can be a rigorous UX tool by focusing on controlled interaction and state-driven camera logic.
+    </p>
+  </div>
+</section>
+
+{/* --- Section 2: System Architecture (3-Column) --- */}
+<section className="mb-16">
+  <div className="mb-6 flex items-center justify-between">
+    <h2 className="text-xl font-bold">Frontend Architecture</h2>
+    <span className="font-mono text-xs text-neutral-400 uppercase">React + Three.js Stack</span>
+  </div>
+
+  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+    
+    {/* Component 1: Visuals */}
+    <div className="border border-neutral-200 p-6 flex flex-col h-full bg-white relative overflow-hidden group">
+      <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+        <Box size={64} />
+      </div>
+      <div className="mb-4 text-black"><Layers size={24} /></div>
+      <h3 className="font-bold text-sm uppercase tracking-wide mb-3">1. Rendering Pipeline</h3>
+      <ul className="space-y-2 text-sm text-neutral-600">
+        <li className="flex gap-2"><span className="text-neutral-300">•</span>GLB-based assets</li>
+        <li className="flex gap-2"><span className="text-neutral-300">•</span>Physically-based materials</li>
+        <li className="flex gap-2"><span className="text-neutral-300">•</span>HDR environment lighting</li>
+      </ul>
+    </div>
+
+    {/* Component 2: Logic */}
+    <div className="border border-neutral-200 p-6 flex flex-col h-full bg-neutral-900 text-white relative overflow-hidden">
+      <div className="absolute top-0 right-0 p-4 opacity-10">
+        <Move3d size={64} />
+      </div>
+      <div className="mb-4 text-neutral-300"><Zap size={24} /></div>
+      <h3 className="font-bold text-sm uppercase tracking-wide mb-3">2. State Machine</h3>
+      <ul className="space-y-2 text-sm text-neutral-400">
+        <li className="flex gap-2"><span className="text-neutral-600">•</span>State-driven camera</li>
+        <li className="flex gap-2"><span className="text-neutral-600">•</span>Auto-reset idle behaviors</li>
+        <li className="flex gap-2"><span className="text-neutral-600">•</span>Restricted degrees of freedom</li>
+      </ul>
+    </div>
+
+    {/* Component 3: Input */}
+    <div className="border border-neutral-200 p-6 flex flex-col h-full bg-white relative overflow-hidden group">
+      <div className="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+        <Smartphone size={64} />
+      </div>
+      <div className="mb-4 text-black"><MousePointer2 size={24} /></div>
+      <h3 className="font-bold text-sm uppercase tracking-wide mb-3">3. Gesture System</h3>
+      <ul className="space-y-2 text-sm text-neutral-600">
+        <li className="flex gap-2"><span className="text-neutral-300">•</span>Vertical swipe for options</li>
+        <li className="flex gap-2"><span className="text-neutral-300">•</span>Mode-based input masking</li>
+        <li className="flex gap-2"><span className="text-neutral-300">•</span>Exploration vs. Selection</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+{/* --- Section 3: Engineering Highlights --- */}
+<section className="mb-16">
+  <h2 className="text-xl font-bold mb-8">Engineering Highlights</h2>
+  
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
+    
+    <div>
+      <h3 className="font-bold text-sm text-black mb-2 flex items-center gap-2">
+        <Move3d size={16} /> State-Driven Interaction
+      </h3>
+      <p className="text-sm text-neutral-600 leading-relaxed">
+        Camera behavior is governed by explicit interaction states (e.g., <code>IDLE</code>, <code>ORBIT</code>, <code>LOCKED</code>) rather than ad-hoc controls. This prevents the user from "getting lost" in 3D space.
+      </p>
+    </div>
+
+    <div>
+      <h3 className="font-bold text-sm text-black mb-2 flex items-center gap-2">
+        <Zap size={16} /> Performance Awareness
+      </h3>
+      <p className="text-sm text-neutral-600 leading-relaxed">
+        Rendering complexity is carefully balanced against frame rates. High-cost physics simulations were deferred in favor of baked animations to ensure smooth performance on consumer mobile devices.
+      </p>
+    </div>
+
+    <div>
+      <h3 className="font-bold text-sm text-black mb-2 flex items-center gap-2">
+        <Box size={16} /> Componentized Scene
+      </h3>
+      <p className="text-sm text-neutral-600 leading-relaxed">
+        Rendering logic, UI overlays, and interaction state are cleanly separated. The 3D view is just another React component, not a monolithic canvas takeover.
+      </p>
+    </div>
+
+    <div>
+      <h3 className="font-bold text-sm text-black mb-2 flex items-center gap-2">
+        <Smartphone size={16} /> UX-Safe Constraints
+      </h3>
+      <p className="text-sm text-neutral-600 leading-relaxed">
+        We intentionally restricted degrees of freedom. Users cannot flip the model upside down or zoom infinitely. Constraints breed clarity.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+{/* --- Section 4: Footer Quote --- */}
+<section className="bg-neutral-50 border-t border-b border-neutral-100 py-12 text-center">
+  <blockquote className="max-w-2xl mx-auto text-lg font-medium text-neutral-800 leading-relaxed">
+    "An exploration of how deliberate interaction design can make 3D commerce experiences usable, predictable, and performant."
+  </blockquote>
+  <div className="mt-4 text-xs font-mono text-neutral-400 uppercase tracking-widest">
+    shopmerge • Frontend Engineering
+  </div>
+</section>

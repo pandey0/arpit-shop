@@ -1,65 +1,178 @@
-import Image from "next/image";
+// import Link from "next/link";
+// import { problems } from "@/content/problems";
+// import ProblemCard from "@/components/ProblemCard";
+// import { ArrowRight, MapPin, Briefcase } from "lucide-react";
+
+// export default function Home() {
+//   // Select only the first 3 items
+//   const featuredProblems = problems.slice(0, 3);
+
+//   return (
+//     <div className="relative">
+//       {/* Subtle Background Pattern */}
+//       <div className="absolute inset-0 -z-10 h-full w-full bg-white bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px] [mask-image:radial-gradient(ellipse_50%_50%_at_50%_50%,#000_70%,transparent_100%)]"></div>
+
+//       <div className="space-y-24 py-12">
+//         {/* Hero Section */}
+//         <section className="max-w-3xl space-y-8">
+          
+//           {/* Status & Employment */}
+//           <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+//             {/* Open to Work Badge */}
+//             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-50 border border-green-100 text-green-700 text-xs font-medium w-fit">
+//               <span className="relative flex h-2 w-2">
+//                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+//                 <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+//               </span>
+//               Open for SDE Roles
+//             </div>
+
+//             <span className="hidden sm:block text-neutral-300">|</span>
+
+//             {/* Current Role */}
+//             <div className="flex items-center gap-2 text-sm font-medium text-neutral-600">
+//               <Briefcase size={14} className="text-neutral-400" />
+//               <span>
+//                 Analyst @ Deloitte <span className="text-neutral-400 font-normal">(Client: Caterpillar)</span>
+//               </span>
+//             </div>
+//           </div>
+
+//           <div className="space-y-4">
+//             <h1 className="text-5xl font-extrabold tracking-tight text-neutral-900 sm:text-6xl">
+//               Arpit Pandey
+//             </h1>
+//             <p className="text-xl text-neutral-500 leading-relaxed max-w-2xl">
+//               Software Development Engineer. I build systems that work—from production-grade analytics platforms to distributed event architectures.
+//             </p>
+//           </div>
+          
+//           <div className="flex flex-wrap gap-4 pt-2">
+//             <Link 
+//               href="/problems" 
+//               className="bg-neutral-900 text-white px-6 py-3 text-sm font-medium rounded-sm hover:bg-black transition-all flex items-center gap-2"
+//             >
+//               Browse Problems <ArrowRight size={16} />
+//             </Link>
+//             <Link 
+//               href="/contact" 
+//               className="bg-white border border-neutral-200 px-6 py-3 text-sm font-medium rounded-sm hover:border-black hover:bg-neutral-50 transition-all text-neutral-700"
+//             >
+//               Contact Me
+//             </Link>
+//           </div>
+
+//           <div className="flex items-center gap-2 text-xs text-neutral-400 font-mono pt-4">
+//             <MapPin size={12} />
+//             BENGALURU, INDIA
+//           </div>
+//         </section>
+
+//         {/* Featured Problems Section */}
+//         <section>
+//           <div className="flex items-end justify-between mb-8 border-b border-neutral-200 pb-4">
+//             <div>
+//               <h2 className="text-xl font-bold tracking-tight">Featured Work</h2>
+//               <p className="text-sm text-neutral-500 mt-1">Selected engineering case studies.</p>
+//             </div>
+//             <Link 
+//               href="/problems" 
+//               className="text-sm font-medium text-neutral-600 hover:text-black flex items-center gap-1 transition-colors group"
+//             >
+//               View Archive ({problems.length}) 
+//               <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform"/>
+//             </Link>
+//           </div>
+          
+//           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+//             {featuredProblems.map((p) => (
+//               <ProblemCard key={p.id} problem={p} />
+//             ))}
+//           </div>
+//         </section>
+//       </div>
+//     </div>
+//   );
+// }
+
+import Link from "next/link";
+import { problems } from "@/content/problems";
+import ProblemCard from "@/components/ProblemCard";
+import IntroStack from "@/components/IntroStack"; // <--- Import the overlay
+import { ArrowRight, MapPin, Briefcase } from "lucide-react";
 
 export default function Home() {
+  const featuredProblems = problems.slice(0, 3);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="relative min-h-screen">
+      
+      {/* The 3D Overlay Stack */}
+      <IntroStack />
+
+      {/* --- Main Website Content (Visible underneath/after) --- */}
+      <div className="relative z-0 space-y-24 py-12">
+        
+        {/* Hero Section */}
+        <section className="max-w-3xl space-y-8 animate-in fade-in duration-1000 slide-in-from-bottom-4">
+          
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-50 border border-green-100 text-green-700 text-xs font-medium w-fit">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+              </span>
+              Open for SDE Roles
+            </div>
+            <span className="hidden sm:block text-neutral-300">|</span>
+            <div className="flex items-center gap-2 text-sm font-medium text-neutral-600">
+              <Briefcase size={14} className="text-neutral-400" />
+              <span>Analyst @ Deloitte <span className="text-neutral-400 font-normal">(Client: Caterpillar)</span></span>
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            <h1 className="text-5xl font-extrabold tracking-tight text-neutral-900 sm:text-6xl">
+              Arpit Pandey
+            </h1>
+            <p className="text-xl text-neutral-500 leading-relaxed max-w-2xl">
+              Software Development Engineer. I build systems that work—from production-grade analytics platforms to distributed event architectures.
+            </p>
+          </div>
+          
+          <div className="flex flex-wrap gap-4 pt-2">
+            <Link href="/problems" className="bg-neutral-900 text-white px-6 py-3 text-sm font-medium rounded-sm hover:bg-black transition-all flex items-center gap-2">
+              Browse Problems <ArrowRight size={16} />
+            </Link>
+            <Link href="/contact" className="bg-white border border-neutral-200 px-6 py-3 text-sm font-medium rounded-sm hover:border-black hover:bg-neutral-50 transition-all text-neutral-700">
+              Contact Me
+            </Link>
+          </div>
+
+          <div className="flex items-center gap-2 text-xs text-neutral-400 font-mono pt-4">
+            <MapPin size={12} /> BENGALURU, INDIA
+          </div>
+        </section>
+
+        {/* Featured Problems Section */}
+        <section>
+          <div className="flex items-end justify-between mb-8 border-b border-neutral-200 pb-4">
+            <div>
+              <h2 className="text-xl font-bold tracking-tight">Featured Work</h2>
+              <p className="text-sm text-neutral-500 mt-1">Selected engineering case studies.</p>
+            </div>
+            <Link href="/problems" className="text-sm font-medium text-neutral-600 hover:text-black flex items-center gap-1 transition-colors group">
+              View Archive ({problems.length}) <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform"/>
+            </Link>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {featuredProblems.map((p) => (
+              <ProblemCard key={p.id} problem={p} />
+            ))}
+          </div>
+        </section>
+      </div>
     </div>
   );
 }
